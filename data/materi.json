@@ -1,0 +1,29 @@
+
+{
+  "materi": [
+    {
+      "id": 1,
+      "judul": "Mengenal Tanaman",
+      "deskripsi": "Tanaman adalah makhluk hidup yang membutuhkan air, cahaya matahari, dan nutrisi untuk tumbuh.",
+      "emoji": "🌱"
+    },
+    {
+      "id": 2,
+      "judul": "Hidroponik",
+      "deskripsi": "Hidroponik adalah cara menanam tanaman menggunakan air yang mengandung nutrisi tanpa menggunakan tanah.",
+      "emoji": "💧"
+    },
+    {
+      "id": 3,
+      "judul": "Greenhouse",
+      "deskripsi": "Greenhouse adalah bangunan khusus untuk membantu mengatur lingkungan pertumbuhan tanaman.",
+      "emoji": "🏡"
+    },
+    {
+      "id": 4,
+      "judul": "Proses Panen",
+      "deskripsi": "Tanaman tumbuh dari benih, menjadi kecambah, tumbuh besar, dan akhirnya siap dipanen.",
+      "emoji": "🌾"
+    }
+  ]
+}
