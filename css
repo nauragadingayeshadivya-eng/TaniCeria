@@ -1,1 +1,170 @@
 
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Trebuchet MS', sans-serif;
+    background: #fffdf3;
+    color: #355b38;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: #ffffff;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #388e3c;
+}
+
+nav a {
+    text-decoration: none;
+    color: #355b38;
+    margin-left: 22px;
+    font-weight: bold;
+}
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 75px 10%;
+    background: #e7f6d5;
+    min-height: 450px;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.tagline {
+    color: #e69a32;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.hero-image img {
+    width: 300px;
+    max-width: 100%;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 25px;
+    background: #58a65c;
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: bold;
+}
+
+.materi, .aktivitas, .kuis {
+    text-align: center;
+    padding: 65px 8%;
+}
+
+.materi h2, .aktivitas h2, .kuis h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.materi-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 35px;
+}
+
+.materi-card {
+    background: white;
+    padding: 25px 15px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px #00000012;
+}
+
+.emoji {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.materi-card h3 {
+    margin-bottom: 12px;
+}
+
+.materi-card p {
+    margin-bottom: 20px;
+}
+
+.materi-card a {
+    color: #388e3c;
+    font-weight: bold;
+}
+
+.aktivitas {
+    background: #fff0cf;
+}
+
+.kuis {
+    background: #e7f6d5;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #355b38;
+    color: white;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 5px;
+        font-size: 13px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .materi-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 450px) {
+    .materi-container {
+        grid-template-columns: 1fr;
+    }
+}
+
