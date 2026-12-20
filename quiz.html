@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kuis seru mengenal tanaman pangan dan pertanian untuk anak.">
+    <title>Kuis Tanaman Pangan | TaniCeria</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="navbar">
+        <a class="logo" href="materi.html">🌱 TaniCeria</a>
+        <nav aria-label="Navigasi utama">
+            <a href="materi.html">Materi</a><a href="greenhouse.html">Greenhouse</a><a href="hidroponik.html">Hidroponik</a><a href="proses-tanam.html">Proses Tanam</a><a href="game.html">Game</a><a class="active" href="quiz.html">Kuis</a>
+        </nav>
+    </div>
+</header>
+<main>
+    <div class="breadcrumb"><a href="materi.html">Materi</a> / Kuis Tanaman</div>
+    <section class="page-hero">
+        <span class="eyebrow">🧠 TANTANGAN TEMAN TANI</span>
+        <h1>Seberapa Kenal Kamu dengan Tanaman Pangan?</h1>
+        <p>Jawab pertanyaan sederhana tentang tanaman yang sering kita makan. Pilih satu jawaban terbaik, ya!</p>
+    </section>
+
+    <section class="page-content">
+        <div class="quiz-panel" id="quizPanel">
+            <div class="game-status">
+                <span id="questionCounter">Pertanyaan 1 dari 8</span>
+                <span id="scoreCounter">⭐ Nilai: 0</span>
+            </div>
+            <div class="quiz-progress" aria-label="Kemajuan kuis"><span id="progressBar"></span></div>
+            <h2 class="quiz-question" id="questionText">Tanaman apa yang menghasilkan beras?</h2>
+            <div class="quiz-options" id="quizOptions"></div>
+            <p class="quiz-feedback" id="quizFeedback" role="status" aria-live="polite">Pilih jawabanmu!</p>
+            <div class="action-row">
+                <button class="btn" id="nextButton" type="button" disabled>Berikutnya</button>
+            </div>
+        </div>
+        <div class="callout"><strong>🌼 Tidak apa-apa kalau salah!</strong><p>Setiap jawaban adalah kesempatan untuk belajar hal baru. Baca penjelasannya, lalu coba lagi.</p></div>
+        <div class="action-row">
+            <a class="btn btn-secondary" href="materi.html">Kembali ke materi</a>
+            <a class="btn btn-secondary" href="game.html">Main game menanam</a>
+        </div>
+        <section class="sources">
+            <h2>Sumber bacaan</h2>
+            <ul>
+                <li><a href="https://www.fao.org/4/i1118e/I1118E05.htm" target="_blank" rel="noopener">FAO – Food Plants: mengenali bagian tanaman yang dapat dimakan.</a></li>
+                <li><a href="https://www.fao.org/4/a0218e/A0218E07.htm" target="_blank" rel="noopener">FAO – Setting up and Running a School Garden: contoh tanaman pangan dan sayuran.</a></li>
+                <li><a href="https://www.fao.org/4/i3261e/i3261e08.pdf" target="_blank" rel="noopener">FAO – Eating Well for Good Health: kelompok pangan dan variasi makanan.</a></li>
+            </ul>
+        </section>
+    </section>
+</main>
+<footer class="site-footer"><p>🌱 TaniCeria — Kamu hebat karena mau belajar!</p><p>Kuis edukasi tanaman pangan untuk anak.</p></footer>
+
+<script>
+(() => {
+    const questions = [
+        {
+            question: "Tanaman apa yang menghasilkan beras yang biasa kita makan?",
+            options: ["Padi", "Wortel", "Bayam", "Kacang panjang"],
+            answer: 0,
+            explanation: "Benar! Padi menghasilkan gabah yang kemudian diolah menjadi beras."
+        },
+        {
+            question: "Bagian tanaman wortel yang biasa kita makan adalah ...",
+            options: ["Bunga", "Akar", "Daun", "Batang"],
+            answer: 1,
+            explanation: "Betul! Wortel adalah tanaman yang bagian akarnya kita makan."
+        },
+        {
+            question: "Jagung termasuk tanaman pangan yang menghasilkan ...",
+            options: ["Biji-bijian", "Daun teh", "Umbi", "Bunga mawar"],
+            answer: 0,
+            explanation: "Hebat! Bagian jagung yang kita makan adalah bijinya yang tersusun pada tongkol."
+        },
+        {
+            question: "Sayuran berdaun hijau yang bisa kita makan adalah ...",
+            options: ["Batu", "Bayam", "Pasir", "Kayu"],
+            answer: 1,
+            explanation: "Benar! Bayam merupakan sayuran daun."
+        },
+        {
+            question: "Singkong tumbuh membesar di bagian ...",
+            options: ["Akar", "Bunga", "Daun", "Buah"],
+            answer: 0,
+            explanation: "Tepat! Singkong merupakan tanaman umbi akar."
+        },
+        {
+            question: "Manakah yang termasuk tanaman buah?",
+            options: ["Padi", "Kacang tanah", "Tomat", "Bayam"],
+            answer: 2,
+            explanation: "Betul! Tomat adalah buah yang tumbuh dari bunga tanaman."
+        },
+        {
+            question: "Kacang-kacangan seperti kedelai termasuk kelompok ...",
+            options: ["Legum atau polong-polongan", "Tanaman hias", "Rumput laut", "Jamur"],
+            answer: 0,
+            explanation: "Pintar! Kedelai termasuk kelompok legum atau polong-polongan."
+        },
+        {
+            question: "Apa yang dibutuhkan tanaman untuk tumbuh?",
+            options: ["Air dan cahaya", "Permen dan cokelat", "Mainan dan sepatu", "Kertas dan pensil"],
+            answer: 0,
+            explanation: "Hebat! Tanaman membutuhkan air, cahaya, udara, dan unsur hara untuk tumbuh."
+        }
+    ];
+
+    let current = 0;
+    let score = 0;
+    let answered = false;
+
+    const questionText = document.getElementById("questionText");
+    const optionsEl = document.getElementById("quizOptions");
+    const feedbackEl = document.getElementById("quizFeedback");
+    const nextButton = document.getElementById("nextButton");
+    const questionCounter = document.getElementById("questionCounter");
+    const scoreCounter = document.getElementById("scoreCounter");
+    const progressBar = document.getElementById("progressBar");
+    const panel = document.getElementById("quizPanel");
+
+    function showQuestion() {
+        answered = false;
+        const item = questions[current];
+        questionCounter.textContent = `Pertanyaan ${current + 1} dari ${questions.length}`;
+        scoreCounter.textContent = `⭐ Nilai: ${score}`;
+        progressBar.style.width = `${(current / questions.length) * 100}%`;
+        questionText.textContent = item.question;
+        optionsEl.innerHTML = "";
+        feedbackEl.textContent = "Pilih jawabanmu!";
+        nextButton.disabled = true;
+        nextButton.textContent = current === questions.length - 1 ? "Lihat hasil" : "Berikutnya";
+
+        item.options.forEach((option, index) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "quiz-option";
+            button.textContent = `${String.fromCharCode(65 + index)}. ${option}`;
+            button.addEventListener("click", () => chooseAnswer(index));
+            optionsEl.appendChild(button);
+        });
+    }
+
+    function chooseAnswer(index) {
+        if (answered) return;
+        answered = true;
+        const item = questions[current];
+        const buttons = [...optionsEl.querySelectorAll("button")];
+        buttons.forEach((button, buttonIndex) => {
+            button.disabled = true;
+            if (buttonIndex === item.answer) button.classList.add("correct");
+            if (buttonIndex === index && index !== item.answer) button.classList.add("wrong");
+        });
+        if (index === item.answer) {
+            score++;
+            feedbackEl.textContent = `✅ ${item.explanation}`;
+        } else {
+            feedbackEl.textContent = `Belum tepat. ${item.explanation}`;
+        }
+        scoreCounter.textContent = `⭐ Nilai: ${score}`;
+        nextButton.disabled = false;
+    }
+
+    function showResult() {
+        const percentage = Math.round((score / questions.length) * 100);
+        let emoji = "🌱";
+        let message = "Terus belajar, ya! Setiap hari kamu bisa tahu hal baru.";
+        if (score >= 7) {
+            emoji = "🏆";
+            message = "Hebat sekali! Kamu sudah mengenal banyak tanaman pangan.";
+        } else if (score >= 4) {
+            emoji = "🌟";
+            message = "Bagus! Kamu sudah tahu beberapa tanaman pangan. Ayo belajar lagi!";
+        }
+        panel.innerHTML = `
+            <div class="quiz-result">
+                <div class="result-emoji">${emoji}</div>
+                <h2>Kuis selesai!</h2>
+                <p>Nilaimu adalah <strong>${score} dari ${questions.length}</strong> (${percentage}%).</p>
+                <p>${message}</p>
+                <div class="action-row">
+                    <button class="btn" id="restartButton" type="button">Ulangi kuis</button>
+                    <a class="btn btn-secondary" href="materi.html">Kembali ke materi</a>
+                </div>
+            </div>`;
+        document.getElementById("restartButton").addEventListener("click", () => {
+            window.location.reload();
+        });
+    }
+
+    nextButton.addEventListener("click", () => {
+        if (!answered) return;
+        if (current < questions.length - 1) {
+            current++;
+            showQuestion();
+        } else {
+            showResult();
+        }
+    });
+
+    showQuestion();
+})();
+</script>
+</body>
+</html>
