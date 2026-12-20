@@ -1,0 +1,11 @@
+@import url("https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css");
+:root { --chat--color-primary: #2e7d32; --chat--toggle--background: #2e7d32; }
+.fb-root { position: fixed; left: 20px; bottom: 20px; z-index: 9998; font-family: inherit; }
+.fb-toggle { background: #f9a825; color: #fff; border: 0; border-radius: 999px; padding: 12px 18px; font-size: 1rem; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+.fb-panel { position: absolute; left: 0; bottom: 56px; width: 300px; max-width: 90vw; background: #fff; border-radius: 16px; padding: 16px; box-shadow: 0 8px 24px rgba(0,0,0,.3); display: flex; flex-direction: column; gap: 10px; }
+.fb-panel[hidden] { display: none; }
+.fb-panel h3 { margin: 0; }
+.fb-panel label { display: flex; flex-direction: column; gap: 4px; font-size: .9rem; }
+.fb-panel input, .fb-panel select, .fb-panel textarea { padding: 8px; border: 2px solid #c8e6c9; border-radius: 8px; font: inherit; }
+.fb-hp { position: absolute !important; left: -9999px; }
+.fb-status { margin: 0; font-size: .9rem; }
