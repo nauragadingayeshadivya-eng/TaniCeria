@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Umpan Balik – TaniCeria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --daun: #2f7d4f;
+      --daun-tua: #1f5a38;
+      --tunas: #b9dd6b;
+      --tanah: #5b3f2a;
+      --kertas: #f3f8ee;
+      --tomat: #c8402f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+      background: var(--kertas); color: var(--tanah);
+      font-family: "Nunito", system-ui, sans-serif; font-size: 1.05rem; line-height: 1.6;
+    }
+    .kartu {
+      width: 100%; max-width: 520px; background: #fff;
+      border: 3px solid var(--daun); border-radius: 24px; padding: 28px 28px 32px;
+    }
+    h1 { font-family: "Baloo 2", system-ui, sans-serif; font-size: 2rem; line-height: 1.15; margin: 0 0 6px; color: var(--daun-tua); }
+    .pengantar { margin: 0 0 22px; }
+    label { display: block; font-weight: 600; margin: 16px 0 6px; }
+    input, textarea {
+      width: 100%; font: inherit; color: inherit; padding: 12px 14px;
+      border: 2px solid #c9d8bd; border-radius: 12px; background: #fcfef9;
+    }
+    textarea { min-height: 130px; resize: vertical; }
+    input:focus, textarea:focus, button:focus-visible { outline: 3px solid var(--tunas); outline-offset: 2px; border-color: var(--daun); }
+    .hint { font-size: .9rem; opacity: .8; margin: 4px 0 0; }
+    .jebakan { position: absolute; left: -9999px; }   /* kolom jebakan untuk bot */
+    button {
+      margin-top: 22px; width: 100%; font: inherit; font-weight: 700; font-size: 1.1rem;
+      padding: 14px; border: 0; border-radius: 14px; background: var(--daun); color: #fff; cursor: pointer;
+    }
+    button:hover { background: var(--daun-tua); }
+    button:disabled { opacity: .6; cursor: wait; }
+    .status { margin-top: 16px; min-height: 1.6em; font-weight: 600; }
+    .status.galat { color: var(--tomat); }
+    .status.sukses { color: var(--daun-tua); }
+    .tunas { display: none; margin: 18px auto 0; width: 64px; }
+    .tunas.tampil { display: block; }
+    .tunas path { stroke-dasharray: 80; stroke-dashoffset: 80; animation: tumbuh .9s ease-out forwards; }
+    @keyframes tumbuh { to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { .tunas path { animation: none; stroke-dashoffset: 0; } }
+  </style>
+</head>
+<body>
+  <main class="kartu">
+    <h1>Kirim pesan untuk TaniCeria</h1>
+    <p class="pengantar">Formulir ini diisi oleh orang tua atau guru. Ceritakan saran, kesulitan, atau hal yang disukai anak saat belajar.</p>
+
+    <form id="formUmpanBalik" novalidate>
+      <label for="nama">Nama</label>
+      <input id="nama" name="nama" type="text" maxlength="60" autocomplete="name" required>
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" maxlength="100" autocomplete="email" required>
+      <p class="hint">Dipakai hanya untuk membalas pesan.</p>
+
+      <label for="pesan">Pesan</label>
+      <textarea id="pesan" name="pesan" maxlength="1000" required></textarea>
+
+      <!-- Kolom jebakan: manusia tidak akan mengisinya -->
+      <input class="jebakan" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <button type="submit" id="tombol">Kirim pesan</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <svg class="tunas" id="tunas" viewBox="0 0 64 64" fill="none" stroke="#2f7d4f" stroke-width="5" stroke-linecap="round" aria-hidden="true">
+        <path d="M32 58 V30 M32 30 C32 18 22 12 10 14 C10 26 18 32 32 30 M32 38 C32 28 42 22 54 24 C54 34 46 40 32 38"/>
+      </svg>
+    </form>
+  </main>
+
+  <script>
+    // GANTI dengan URL Production webhook dari node Webhook di n8n
+    const WEBHOOK_URL = "https://GANTI-DENGAN-URL-N8N-KAMU/webhook/taniceria-feedback";
+
+    const form = document.getElementById("formUmpanBalik");
+    const tombol = document.getElementById("tombol");
+    const status = document.getElementById("status");
+    const tunas = document.getElementById("tunas");
+
+    function tampilStatus(teks, jenis) {
+      status.textContent = teks;
+      status.className = "status " + (jenis || "");
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      tunas.classList.remove("tampil");
+
+      const data = {
+        nama: form.nama.value.trim(),
+        email: form.email.value.trim(),
+        pesan: form.pesan.value.trim(),
+        website: form.website.value            // harus kosong
+      };
+
+      if (!data.nama || !data.email || !data.pesan) {
+        return tampilStatus("Lengkapi nama, email, dan pesan dulu.", "galat");
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+        return tampilStatus("Format email belum benar. Contoh: nama@email.com", "galat");
+      }
+
+      tombol.disabled = true;
+      tampilStatus("Mengirim pesan...");
+
+      try {
+        const res = await fetch(WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+        if (!res.ok) throw new Error("Status " + res.status);
+
+        form.reset();
+        tampilStatus("Pesan terkirim. Terima kasih!", "sukses");
+        tunas.classList.add("tampil");
+      } catch (err) {
+        console.error(err);
+        tampilStatus("Pesan belum terkirim. Periksa koneksi internet lalu coba lagi.", "galat");
+      } finally {
+        tombol.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
