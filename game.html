@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Game edukasi menyusun urutan bercocok tanam untuk anak.">
+    <title>Game Susun Langkah Menanam | TaniCeria</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="navbar">
+        <a class="logo" href="materi.html">🌱 TaniCeria</a>
+        <nav aria-label="Navigasi utama">
+            <a href="materi.html">Materi</a><a href="greenhouse.html">Greenhouse</a><a href="hidroponik.html">Hidroponik</a><a href="proses-tanam.html">Proses Tanam</a><a class="active" href="game.html">Game</a><a href="quiz.html">Kuis</a>
+        </nav>
+    </div>
+</header>
+<main>
+    <div class="breadcrumb"><a href="materi.html">Materi</a> / Game Menanam</div>
+    <section class="page-hero">
+        <span class="eyebrow">🎮 WAKTUNYA BERMAIN</span>
+        <h1>Susun Langkah Menanam!</h1>
+        <p>Bantu Tani menyusun langkah bercocok tanam dari awal sampai panen. Pilih kartu sesuai urutan yang benar!</p>
+    </section>
+
+    <section class="page-content">
+        <div class="game-panel">
+            <div class="game-status">
+                <span id="progressText">Langkah dipilih: 0 dari 6</span>
+                <span>⭐ Kumpulkan bintang!</span>
+            </div>
+            <div class="game-instruction">
+                <h2>Pilih langkah pertama, lalu lanjutkan sampai selesai.</h2>
+                <p>Klik kartu di bawah sesuai urutan proses bercocok tanam.</p>
+            </div>
+
+            <div class="game-options" id="gameOptions" aria-label="Pilihan langkah menanam">
+                <button class="game-choice" type="button" data-step="water">💧 Siram perlahan</button>
+                <button class="game-choice" type="button" data-step="harvest">🥬 Panen tanaman</button>
+                <button class="game-choice" type="button" data-step="seed">🌰 Pilih benih</button>
+                <button class="game-choice" type="button" data-step="care">☀️ Rawat tanaman</button>
+                <button class="game-choice" type="button" data-step="pot">🪴 Siapkan pot dan tanah</button>
+                <button class="game-choice" type="button" data-step="plant">🕳️ Tanam benih</button>
+            </div>
+
+            <div class="selected-list">
+                <h3>Urutan pilihanmu:</h3>
+                <ol id="selectedSteps"><li>Belum ada langkah yang dipilih.</li></ol>
+            </div>
+
+            <p class="game-message" id="gameMessage" role="status" aria-live="polite">Ayo mulai! Pilih langkah pertama.</p>
+            <div class="action-row">
+                <button class="btn" id="checkButton" type="button">Periksa urutanku</button>
+                <button class="btn btn-secondary" id="undoButton" type="button">Hapus pilihan terakhir</button>
+                <button class="btn btn-secondary" id="resetButton" type="button">Main lagi</button>
+            </div>
+        </div>
+
+        <div class="callout">
+            <strong>💡 Petunjuk:</strong>
+            <p>Biasanya kita memilih benih terlebih dahulu, lalu menyiapkan tempat tanam. Setelah itu benih ditanam, disiram, dirawat, dan akhirnya dipanen saat siap.</p>
+        </div>
+        <div class="action-row">
+            <a class="btn btn-secondary" href="proses-tanam.html">Lihat penjelasan langkah menanam</a>
+            <a class="btn btn-secondary" href="quiz.html">Lanjut ke kuis</a>
+        </div>
+    </section>
+</main>
+<footer class="site-footer"><p>🌱 TaniCeria — Belajar sambil bermain!</p><p>Permainan ini melatih anak mengenali urutan sederhana bercocok tanam.</p></footer>
+
+<script>
+(() => {
+    const steps = [
+        { id: "seed", text: "🌰 Pilih benih" },
+        { id: "pot", text: "🪴 Siapkan pot dan tanah" },
+        { id: "plant", text: "🕳️ Tanam benih" },
+        { id: "water", text: "💧 Siram perlahan" },
+        { id: "care", text: "☀️ Rawat tanaman" },
+        { id: "harvest", text: "🥬 Panen tanaman" }
+    ];
+
+    const optionsEl = document.getElementById("gameOptions");
+    const selectedEl = document.getElementById("selectedSteps");
+    const progressEl = document.getElementById("progressText");
+    const messageEl = document.getElementById("gameMessage");
+    const checkButton = document.getElementById("checkButton");
+    const undoButton = document.getElementById("undoButton");
+    const resetButton = document.getElementById("resetButton");
+    let selected = [];
+    let finished = false;
+
+    function shuffle(items) {
+        const copy = [...items];
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+
+    function renderOptions() {
+        optionsEl.innerHTML = "";
+        shuffle(steps).forEach(step => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "game-choice";
+            button.dataset.step = step.id;
+            button.textContent = step.text;
+            button.disabled = selected.some(item => item.id === step.id) || finished;
+            button.addEventListener("click", () => chooseStep(step));
+            optionsEl.appendChild(button);
+        });
+    }
+
+    function renderSelected() {
+        selectedEl.innerHTML = "";
+        if (selected.length === 0) {
+            const li = document.createElement("li");
+            li.textContent = "Belum ada langkah yang dipilih.";
+            selectedEl.appendChild(li);
+        } else {
+            selected.forEach(step => {
+                const li = document.createElement("li");
+                li.textContent = step.text;
+                selectedEl.appendChild(li);
+            });
+        }
+        progressEl.textContent = `Langkah dipilih: ${selected.length} dari ${steps.length}`;
+    }
+
+    function chooseStep(step) {
+        if (finished || selected.some(item => item.id === step.id)) return;
+        selected.push(step);
+        renderSelected();
+        renderOptions();
+        messageEl.textContent = selected.length === steps.length
+            ? "Semua langkah sudah dipilih. Tekan Periksa urutanku, ya!"
+            : "Bagus! Sekarang pilih langkah berikutnya.";
+    }
+
+    checkButton.addEventListener("click", () => {
+        if (selected.length < steps.length) {
+            messageEl.textContent = `Kamu baru memilih ${selected.length} langkah. Lengkapi semua 6 langkah dulu, ya!`;
+            return;
+        }
+        const correct = selected.filter((step, index) => step.id === steps[index].id).length;
+        finished = true;
+        renderOptions();
+        if (correct === steps.length) {
+            messageEl.textContent = "🎉 Hebat! Semua urutan benar. Kamu mendapat 6 bintang! Tanaman siap dipanen!";
+        } else {
+            messageEl.textContent = `Kamu mendapat ${correct} dari 6 langkah pada posisi yang tepat. Yuk, tekan Main lagi dan coba susun ulang!`;
+        }
+    });
+
+    undoButton.addEventListener("click", () => {
+        if (finished) return;
+        if (selected.length === 0) {
+            messageEl.textContent = "Belum ada pilihan yang bisa dihapus.";
+            return;
+        }
+        selected.pop();
+        renderSelected();
+        renderOptions();
+        messageEl.textContent = "Satu pilihan terakhir sudah dihapus.";
+    });
+
+    resetButton.addEventListener("click", () => {
+        selected = [];
+        finished = false;
+        renderSelected();
+        renderOptions();
+        messageEl.textContent = "Permainan dimulai lagi. Ayo susun langkah dari awal!";
+    });
+
+    renderOptions();
+    renderSelected();
+})();
+</script>
+</body>
+</html>
