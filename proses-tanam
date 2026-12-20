@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Langkah mudah bercocok tanam dari benih sampai panen.">
+    <title>Proses Bercocok Tanam | TaniCeria</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="navbar">
+        <a class="logo" href="materi.html">🌱 TaniCeria</a>
+        <nav aria-label="Navigasi utama">
+            <a href="materi.html">Materi</a><a href="greenhouse.html">Greenhouse</a><a href="hidroponik.html">Hidroponik</a><a class="active" href="proses-tanam.html">Proses Tanam</a><a href="game.html">Game</a><a href="quiz.html">Kuis</a>
+        </nav>
+    </div>
+</header>
+<main>
+    <div class="breadcrumb"><a href="materi.html">Materi</a> / Proses Tanam</div>
+    <section class="page-hero">
+        <span class="eyebrow">🌱 DARI BENIH MENJADI TANAMAN</span>
+        <h1>Yuk, Belajar Bercocok Tanam!</h1>
+        <p>Tanaman tumbuh sedikit demi sedikit. Kita bantu dengan menyiapkan tempat, air, cahaya, dan perawatan yang tepat.</p>
+    </section>
+
+    <section class="page-content">
+        <div class="section-heading">
+            <h2>6 Langkah Mudah Bercocok Tanam</h2>
+            <p>Contoh berikut menggunakan cara menanam sederhana di pot atau kebun kecil.</p>
+        </div>
+        <div class="steps-grid">
+            <article class="step-card"><span class="step-number">1</span><div class="card-icon">🌰</div><h3>Pilih benih</h3><p>Pilih benih yang sehat dan cocok dengan tempat menanam. Contohnya benih kangkung, bayam, atau kacang hijau.</p></article>
+            <article class="step-card"><span class="step-number">2</span><div class="card-icon">🪴</div><h3>Siapkan pot dan tanah</h3><p>Gunakan pot yang memiliki lubang air. Isi dengan media tanam yang gembur dan bersih.</p></article>
+            <article class="step-card"><span class="step-number">3</span><div class="card-icon">🕳️</div><h3>Tanam benih</h3><p>Buat lubang kecil, masukkan benih, lalu tutup tipis dengan media tanam. Kedalaman tanam mengikuti petunjuk jenis benih.</p></article>
+            <article class="step-card"><span class="step-number">4</span><div class="card-icon">💧</div><h3>Siram perlahan</h3><p>Berikan air secukupnya agar media lembap. Jangan menyiram terlalu deras supaya benih tidak hanyut.</p></article>
+            <article class="step-card"><span class="step-number">5</span><div class="card-icon">☀️</div><h3>Rawat tanaman</h3><p>Letakkan di tempat dengan cahaya yang sesuai. Periksa air, daun, dan pertumbuhannya secara rutin.</p></article>
+            <article class="step-card"><span class="step-number">6</span><div class="card-icon">🥬</div><h3>Panen</h3><p>Ketika tanaman sudah cukup besar dan siap dipanen, petik dengan hati-hati bersama orang dewasa.</p></article>
+        </div>
+
+        <div class="info-panel">
+            <h2>🌞 Apa yang dibutuhkan tanaman?</h2>
+            <ul class="feature-list">
+                <li><strong>💧 Air</strong>Membantu tanaman menjalankan berbagai proses kehidupannya.</li>
+                <li><strong>☀️ Cahaya</strong>Digunakan tanaman untuk membuat makanan melalui fotosintesis.</li>
+                <li><strong>🌬️ Udara</strong>Tanaman menggunakan karbon dioksida dalam proses fotosintesis dan membutuhkan oksigen untuk respirasi.</li>
+                <li><strong>🪴 Unsur hara</strong>Mineral dari tanah atau larutan nutrisi membantu pertumbuhan tanaman.</li>
+            </ul>
+        </div>
+
+        <div class="callout"><strong>✨ Catatan penting:</strong><p>Setiap tanaman punya kebutuhan yang berbeda. Ikuti petunjuk pada kemasan benih atau mintalah bantuan guru dan orang tua. Jangan menggunakan pupuk atau alat tajam tanpa pendampingan orang dewasa.</p></div>
+
+        <div class="action-row">
+            <a class="btn" href="game.html">🎮 Mainkan game urutan menanam</a>
+            <a class="btn btn-secondary" href="quiz.html">🧠 Coba kuis tanaman</a>
+        </div>
+
+        <section class="sources">
+            <h2>Sumber bacaan</h2>
+            <ul>
+                <li><a href="https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/planting-the-vegetable-garden" target="_blank" rel="noopener">University of Minnesota Extension – Planting the Vegetable Garden.</a></li>
+                <li><a href="https://extension.usu.edu/video/start-seeds-the-right-way-with-this-expert-advice" target="_blank" rel="noopener">Utah State University Extension – Start Seeds the Right Way.</a></li>
+                <li><a href="https://www.fao.org/4/a0218e/A0218E07.htm" target="_blank" rel="noopener">FAO – Setting up and Running a School Garden: What Foods Can We Grow?</a></li>
+            </ul>
+        </section>
+    </section>
+</main>
+<footer class="site-footer"><p>🌱 TaniCeria — Satu benih kecil bisa tumbuh menjadi banyak manfaat!</p><p>Ayo menanam bersama keluarga atau guru.</p></footer>
+</body>
+</html>
