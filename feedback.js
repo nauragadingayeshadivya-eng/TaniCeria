@@ -12,14 +12,6 @@
       <label>Nama <input name="name" maxlength="60" required></label>
       <label>Email orang tua / guru (opsional)
         <input name="email" type="email" maxlength="100"></label>
-      <label>Seberapa seru?
-        <select name="rating">
-          <option value="5">⭐⭐⭐⭐⭐ Seru sekali</option>
-          <option value="4">⭐⭐⭐⭐ Seru</option>
-          <option value="3">⭐⭐⭐ Biasa</option>
-          <option value="2">⭐⭐ Kurang seru</option>
-          <option value="1">⭐ Tidak seru</option>
-        </select></label>
       <label>Pesan <textarea name="message" rows="4" maxlength="1000" required></textarea></label>
       <input name="website" class="fb-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn" type="submit">Kirim</button>
