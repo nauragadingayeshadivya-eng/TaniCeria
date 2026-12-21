@@ -1,4 +1,4 @@
-const WEBHOOK = "https://cimolgoreng.app.n8n.cloud/webhook-test/taniceria-feedback";
+const WEBHOOK = "https://cimolrebus.app.n8n.cloud/webhook/taniceria-chat";
 let sessionId = localStorage.getItem("tc_session");
 if (!sessionId) {
   sessionId = crypto.randomUUID();
