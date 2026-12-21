@@ -1,6 +1,6 @@
 // Floating feedback button + form. Sends JSON to the n8n webhook, which emails it.
 (() => {
-  const cfg = window.TANICERIA_CONFIG || {};
+  const cfg = window.TANICERIA_CONFIG.feedbackWebhookUrl || {};
   const page = location.pathname.split("/").pop() || "index.html";
 
   const wrap = document.createElement("div");
