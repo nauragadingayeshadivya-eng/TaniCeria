@@ -1,6 +1,16 @@
 // Floating feedback button + form. Sends JSON to the n8n webhook, which emails it.
 (() => {
-  const cfg = window.TANICERIA_CONFIG.feedbackWebhookUrl || {};
+  const rootCfg = window.TANICERIA_CONFIG || {};
+  const webhookUrl =
+    typeof rootCfg.feedbackWebhookUrl === "string"
+      ? rootCfg.feedbackWebhookUrl
+      : rootCfg.feedbackWebhookUrl?.url || "";
+
+  if (!webhookUrl) {
+    console.warn("TANICERIA_CONFIG.feedbackWebhookUrl belum diatur.");
+    return;
+  }
+
   const page = location.pathname.split("/").pop() || "index.html";
 
   const wrap = document.createElement("div");
@@ -22,6 +32,7 @@
   const toggle = wrap.querySelector(".fb-toggle");
   const form = wrap.querySelector("form");
   const status = wrap.querySelector(".fb-status");
+  const submitBtn = form.querySelector('button[type="submit"]');
 
   toggle.addEventListener("click", () => {
     form.hidden = !form.hidden;
@@ -33,28 +44,48 @@
     const data = Object.fromEntries(new FormData(form));
     if (data.website) return; // honeypot: bots fill this
     delete data.website;
+
+    data.type = "feedback";
+    data.name = data.name.trim();
+    data.email = (data.email || "").trim(); // kosongkan jika tidak diisi
+    data.message = data.message.trim();
     data.page = page;
     data.sentAt = new Date().toISOString();
+
+    submitBtn.disabled = true;
     status.textContent = "Mengirim...";
+
     try {
-      const res = await fetch(cfg.feedbackWebhookUrl, {
+      const res = await fetch(webhookUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data)
       });
-      if (!res.ok) throw new Error(res.status);
-      status.textContent = "✅ Terima kasih! Sarannya sudah terkirim.";
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      status.textContent = data.email
+        ? `✅ Terima kasih! Saran terkirim & salinan dikirim ke ${data.email}.`
+        : "✅ Terima kasih! Sarannya sudah terkirim.";
       form.reset();
     } catch (err) {
+      console.error(err);
       status.textContent = "Maaf, gagal mengirim. Coba lagi nanti.";
+    } finally {
+      submitBtn.disabled = false;
     }
   });
 
   // Optional: call this from quiz.html when the quiz ends to email the score.
-  window.sendQuizResult = (score, total) =>
-    fetch(cfg.feedbackWebhookUrl, {
+  window.sendQuizResult = (score, total, recipientEmail = "") =>
+    fetch(webhookUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ type: "quiz-result", page, score, total, sentAt: new Date().toISOString() })
+      body: JSON.stringify({
+        type: "quiz-result",
+        page,
+        score,
+        total,
+        email: (recipientEmail || "").trim(),
+        sentAt: new Date().toISOString()
+      })
     }).catch(() => {});
 })();
